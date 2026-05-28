@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= episode.titel %></title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <%- include("partials/header") %>
+
+  <main>
+    <section>
+      <h2>Informationen zur Episode</h2>
+      <p><strong>Titel:</strong> <%= episode.titel %></p>
+      <p><strong>Beschreibung:</strong> <%= episode.beschreibung %></p>
+      <p><strong>Datum:</strong> <%= episode.datum ? episode.datum.toLocaleString("de-DE") : "—" %></p>
+      <p><strong>Dauer:</strong> <%= episode.getDauerInStundenUndMinuten ? episode.getDauerInStundenUndMinuten() : "" %></p>
+    </section>
+
+    <section>
+      <h2>Abspielen</h2>
+
+      <% if (episode.audio && episode.audio.url) { %>
+        <audio controls>
+          <source src="<%= episode.audio.url %>" type="<%= episode.audio.typ || 'audio/mpeg' %>">
+          Dein Browser unterstützt das Audio-Element nicht.
+        </audio>
+      <% } else { %>
+        <p><em>Keine Audio-Datei für diese Episode verfügbar.</em></p>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

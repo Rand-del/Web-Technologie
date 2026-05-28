@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>404 – Nicht gefunden</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <%- include("partials/header") %>
+
+  <main>
+    <section>
+      <h2>404 – Seite nicht gefunden</h2>
+      <p>Die angefragte Ressource wurde nicht gefunden:</p>
+      <p><code><%= url %></code></p>
+      <p><a href="/">Zurück zur Podcast-Liste</a></p>
+    </section>
+  </main>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

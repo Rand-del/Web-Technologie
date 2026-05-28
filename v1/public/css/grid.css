@@ -1,0 +1,44 @@
+.grid-container {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  grid-template-areas: "main aside";
+  gap: 20px;
+}
+
+.grid-container > main.podcast-main { grid-area: main; min-width: 0; }
+.grid-container > aside { grid-area: aside; min-width: 0; }
+
+.podcast-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "info image"
+    "episodes episodes";
+  gap: 20px;
+}
+
+.podcast-info { grid-area: info; }
+.podcast-image { grid-area: image; }
+.podcast-episodes { grid-area: episodes; min-width: 0; }
+
+.podcast-image img { max-width: 115%; height: auto; display: block; }
+.episodes-table { width: 100%; }
+
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "aside";
+  }
+}
+
+@media (max-width: 480px) {
+  .podcast-main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "info"
+      "episodes"
+      "image";
+  }
+}

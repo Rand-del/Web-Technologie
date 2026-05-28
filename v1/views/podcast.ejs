@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= podcast.titel %></title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/grid.css">
+</head>
+
+<body>
+  <%- include("partials/header") %>
+
+  <div class="grid-container">
+
+    <main class="podcast-main">
+
+      <section class="podcast-info">
+        <h2>Podcast-Informationen</h2>
+        <p><strong>Beschreibung:</strong> <%= podcast.beschreibung %></p>
+        <p><strong>Autor*innen:</strong> <%= podcast.autor %></p>
+        <p><strong>Besitzer*in:</strong>
+          <% if (podcast.besitzerEmail) { %>
+            <a href="mailto:<%= podcast.besitzerEmail %>"><%= podcast.besitzerName || podcast.besitzerEmail %></a>
+          <% } else { %>
+            <%= podcast.besitzerName || "—" %>
+          <% } %>
+        </p>
+        <p><strong>Kategorien:</strong> <%= (podcast.kategorien || []).join(", ") %></p>
+        <p><strong>Letztes Update:</strong> <%= podcast.letztesUpdate ? podcast.letztesUpdate.toLocaleString("de-DE") : "—" %></p>
+      </section>
+
+      <section class="podcast-image">
+        <figure>
+          <% if (podcast.bildUrl) { %>
+            <img src="<%= podcast.bildUrl %>" alt="Podcast Bild" style="max-width:100%; height:auto;" />
+          <% } else { %>
+            <img src="/img/Intelligenz_Zukunft.jpg" alt="Podcast Bild" style="max-width:100%; height:auto;" />
+          <% } %>
+          <figcaption><%= podcast.titel %></figcaption>
+        </figure>
+      </section>
+
+      <section class="podcast-episodes">
+        <h2>Episoden</h2>
+
+        <table class="episodes-table">
+          <thead>
+            <tr>
+              <th>Titel</th>
+              <th>Datum</th>
+              <th>Dauer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% podcast.episoden.forEach((ep, idx) => { %>
+              <tr>
+                <td>
+                  <a href="/episode?pc=<%= pc %>&ep=<%= idx %>"><%= ep.titel %></a>
+                </td>
+                <td><%= ep.datum ? ep.datum.toLocaleDateString("de-DE") : "—" %></td>
+                <td><%= ep.getDauerInStundenUndMinuten ? ep.getDauerInStundenUndMinuten() : "" %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+      </section>
+
+    </main>
+
+    <%- include("partials/aside") %>
+  </div>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

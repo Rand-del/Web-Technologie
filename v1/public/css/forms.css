@@ -1,0 +1,91 @@
+form {
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+label,
+legend {
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+}
+
+/* ===== الأساس ===== */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 8px;
+  font-family: inherit;
+  border: none;
+  border-bottom: 2px solid #999;
+  background-color: white;
+}
+
+/* ===== عند التركيز ===== */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-bottom-color: #4a79c9;
+  background-color: #f5f9ff;
+}
+
+/* ===== REQUIRED: أحمر من البداية ===== */
+input:required,
+textarea:required,
+select:required {
+  border-bottom-color: #d9534f;
+  background-color: #fff2f2;
+}
+
+/* ===== REQUIRED + VALID: يرجع طبيعي ===== */
+input:required:valid,
+textarea:required:valid,
+select:required:valid {
+  border-bottom-color: #4a79c9;
+  background-color: #f5f9ff;
+}
+
+
+
+label.required::after {
+  content: " *";
+  color: red;
+  font-weight: bold;
+}
+
+
+
+fieldset {
+  border: none;
+  border-top: 2px solid #9bbce5;
+  margin: 30px 0;
+  padding: 15px 0;
+}
+
+legend {
+  border-left: 2px solid #4a79c9;
+  border-right: 2px solid #4a79c9;
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+
+
+button[type="submit"] {
+  margin-top: 20px;
+  padding: 10px 16px;
+  background-color: #4a79c9;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #3a6bb5;
+}

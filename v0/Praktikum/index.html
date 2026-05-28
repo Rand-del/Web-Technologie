@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Podcast-App – Abonnierte Podcasts</title>
+  
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/flex.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+   <link rel="stylesheet" href="assets/css/forms.css">
+</head>
+
+<body>
+  <header>
+    <img src="assets/img/Text-to-speech.jpeg.webp" alt="Podcast Logo" width="100" />
+    <h1>KI heute und morgen</h1>
+  </header>
+ 
+  <nav>
+    <a href="index.html">Abonnierte Podcasts</a>
+    <a href="podcast.html">Details zum Podcast</a>
+    <a href="episode.html">Details zur Episode</a>
+    <a href="newPodcast.html">Podcast hinzufügen</a>
+  </nav>
+
+
+  <div class="flex-container">
+
+  <main>
+       <section>
+      <h2>Podcast suchen</h2>
+      <form action="https://edu.inf.fh-dortmund.de/podcastService/testPodcastSearch.php" method="get">
+        <label for="pctitle">Podcast:</label>
+        <input
+          type="text"
+          name="pctitle"
+          id="pctitle"
+          maxlength="100"
+          placeholder="Titel"
+          pattern="[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\s\-]*"
+          required
+        />
+        <button type="submit">Finden</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Abonnierte Podcasts</h2>
+      <button id="toggleViewBtn">Kachelansicht</button>
+    </section>
+
+  <section id="listView">
+      <ul>
+        <li><a href="podcast.html">Zukünfte der Künstlichen Intelligenz</a> (25 Episoden)</li>
+        <li><a href="podcast.html">Mensch und Maschine</a> (30 Episoden)</li>
+        <li><a href="podcast.html">KI und Gesellschaft</a> (13 Episoden)</li>
+        <li><a href="podcast.html">KI heute und morgen</a> (8 Episoden)</li>
+      </ul>
+    </section>
+
+  <section id="tileView" class="kachel-container" style="display: none;">
+      <a href="podcast.html" class="kachel">
+        <img src="assets/img/DieAeraderKuenstlichenIntelligenz.webp" alt="Podcast Bild">
+        <h2>Zukünfte der Künstlichen Intelligenz</h2>
+      </a>
+
+      <a href="podcast.html" class="kachel">
+        <img src="assets/img/image.jpg" alt="Podcast Bild">
+        <h2>Mensch und Maschine</h2>
+      </a>
+
+      <a href="podcast.html" class="kachel">
+        <img src="assets/img/686286dfdd6727e78741acfa_KI Bedeutung.webp" alt="Podcast Bild">
+        <h2>KI und Gesellschaft</h2>
+      </a>
+
+      <a href="podcast.html" class="kachel">
+        <img src="assets/img/Intelligenz_Zukunft.jpg" alt="Podcast Bild">
+        <h2>KI heute und morgen</h2>
+      </a>
+    </section>
+
+  </main>
+
+  <aside>
+    <h3>Neueste Episoden</h3>
+    <ul>
+      <li>15.11.2030: KI & Zukunft – Folge 112</li>
+      <li>02.10.2030: Denken der Zukunft – Episode 45</li>
+      <li>18.09.2030: KI im Alltag – Folge 78</li>
+    </ul>
+  </aside>
+
+</div>
+
+  <footer>
+    <p>© by Rand und Yasmin – 2025</p>
+  </footer>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

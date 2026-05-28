@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Podcast-App – Abonnierte Podcasts</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/flex.css">
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+
+<body>
+  <%- include("partials/header") %>
+
+  <div class="flex-container">
+    <main>
+
+      <section>
+        <h2>Podcast suchen</h2>
+        <form action="https://edu.inf.fh-dortmund.de/podcastService/testPodcastSearch.php" method="get">
+          <label for="pctitle">Podcast:</label>
+          <input
+            type="text"
+            name="pctitle"
+            id="pctitle"
+            maxlength="100"
+            placeholder="Titel"
+            pattern="[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\s\-]*"
+            required
+          />
+          <button type="submit">Finden</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Abonnierte Podcasts</h2>
+        <button id="toggleViewBtn">Listenansicht</button>
+      </section>
+ <section class="subscribe">
+  <h2>Podcast abonnieren</h2>
+
+  <form action="/abonnieren" method="post">
+    <label for="url">URL:</label>
+    <input
+      type="url"
+      id="url"
+      name="url"
+      placeholder="https://example.com/feed.xml"
+      required
+    />
+    <button type="submit">Abonnieren</button>
+  </form>
+</section>
+
+ <section id="tileView" class="kachel-container">
+        <% podcasts.forEach((p, i) => { %>
+          <a href="/podcast?pc=<%= i %>" class="kachel">
+            <% if (p.bildUrl) { %>
+              <img src="<%= p.bildUrl %>" alt="Podcast Bild">
+            <% } else { %>
+            
+              <img src="/img/Intelligenz_Zukunft.jpg" alt="Podcast Bild">
+            <% } %>
+            <h2><%= p.titel %></h2>
+          </a>
+        <% }) %>
+      </section>
+
+      
+      <section id="listView" style="display:none;">
+        <ul>
+          <% podcasts.forEach((p, i) => { %>
+            <li>
+              <a href="/podcast?pc=<%= i %>"><%= p.titel %></a>
+              (<%= p.episoden.length %> Episoden)
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+
+    </main>
+
+    <%- include("partials/aside") %>
+  </div>
+
+  <%- include("partials/footer") %>
+
+  <script src="/js/index.js"></script>
+</body>
+</html>
